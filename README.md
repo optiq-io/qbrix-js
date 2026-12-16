@@ -1,4 +1,11 @@
 <p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/optiq-io/qbrix/main/asset/logo/svg/lockup-dark.svg">
+    <img src="https://raw.githubusercontent.com/optiq-io/qbrix/main/asset/logo/svg/lockup.svg" alt="qbrix" width="240">
+  </picture>
+</p>
+
+<p align="center">
   <strong>qbrix</strong> — JavaScript/TypeScript SDK for <a href="https://qbrix.io">qbrix</a>, the open-source decision engine.
 </p>
 
