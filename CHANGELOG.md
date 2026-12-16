@@ -1,5 +1,30 @@
 # @optiqio/qbrix
 
+## 0.5.0
+
+### Minor Changes
+
+- 3111036: **Loops replace experiments. Needs a qbrix server at 0.3.0 or later.** Pools, experiments and gates are gone from qbrix, and loops replace them. `QbrixClient`, `select(experimentId, …)` and `feedback` are removed: this version can't talk to a server before 0.3.0, and 0.4.x can't talk to 0.3.0.
+
+  The client is `Qbrix`, with the request path for loops:
+
+  - `select(loop, context, settings?)` takes the loop's key or id and a context with a required `unit` and optional `properties`. It returns a `Decision`: the `option` (key, name, config), a `requestId` when the decision can learn, and the `reason` (`live`, `draft`, `paused`, …).
+  - When qbrix can't be reached (timeout, connection error, 429, 5xx), `select` never throws. It answers `settings.offline` with `requestId: null` and reason `offline`, or `option: null` when no `offline` was given. Caller errors (400, 401, 403, 404) still throw.
+  - `outcome(requestId, value, { id?, at? })` reports what happened after one decision and resolves to `{ id, at }`. A null `requestId` sends nothing. The SDK mints `id` once per call, so its retries count once.
+  - `ErrorCode` lists the codes a qbrix 0.3.0 server sends: the pool, experiment and gate codes are gone.
+
+- 2a48909: `track`, and the decisions a browser remembers.
+
+  - `track(metric, value, { decisions?, unit?, id?, at? })` sends an event for a metric and resolves to `{ id, at, credited }`. Events are sent together, up to 500 per request, and each rejects with its own error.
+  - In a browser, the client remembers the decisions it served, the latest per loop, until each one's window closes. `track` carries the ones made for its metric, on any page and after a reload. When the page is hidden or left, queued events are sent at once with `keepalive`.
+  - `decisions(metric?)` returns the decisions token, for code to carry to `track` on a server.
+  - `storage: "local" | "memory" | "none"` says where decisions are kept: `localStorage` by default in a browser, `"memory"` until a visitor consents, and nothing outside a browser. `setStorage()` switches at runtime.
+  - `flushInterval` (1 s in a browser, 0 elsewhere) and `flush()`.
+
+### Patch Changes
+
+- af50c20: Published from GitHub Actions with npm trusted publishing (OIDC) instead of a long-lived npm token. The package and its provenance are unchanged.
+
 ## 0.5.0-next.2
 
 ### Minor Changes
