@@ -1,5 +1,5 @@
-// live smoke for the request path against a qbrix server with next switched on
-// (PROXY_NEXT_ENABLED=true). creates a metric and a draft loop over raw http, then
+// live smoke for the request path against a qbrix server at 0.3.0 or later.
+// creates a metric and a draft loop over raw http, then
 // runs the built client (dist/index.js) through draft, live, outcome, a refused
 // value, an unknown loop, a retried outcome and the offline path. not run in ci.
 //

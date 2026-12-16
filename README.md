@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@optiqio/qbrix"><img src="https://img.shields.io/npm/v/@optiqio/qbrix/next.svg?logo=npm&color=cb3837&label=next" alt="npm next"></a>
+  <a href="https://www.npmjs.com/package/@optiqio/qbrix"><img src="https://img.shields.io/npm/v/@optiqio/qbrix.svg?logo=npm&color=cb3837" alt="npm"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
   <img src="https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white" alt="Node >=18">
   <img src="https://img.shields.io/badge/types-included-3178C6?logo=typescript&logoColor=white" alt="TypeScript types included">
@@ -11,17 +11,15 @@
 
 ---
 
-> [!WARNING]
-> **This is a pre-release for qbrix next.** It speaks only to a qbrix server with next switched on (`PROXY_NEXT_ENABLED=true`), and it can break between phases. `npm install @optiqio/qbrix` keeps installing the stable 0.4.x.
-
-Built against **qbrix next · phase 2 (Full story)**, server [`optiq-io/qbrix#147`](https://github.com/optiq-io/qbrix/pull/147) and later.
+> [!NOTE]
+> **@optiqio/qbrix 0.5 needs a qbrix server at 0.3.0 or later.** Pools, experiments and gates are gone: loops replace them. Upgrading from 0.4? See [Upgrading from 0.4](#upgrading-from-04).
 
 A tiny, isomorphic SDK for the request path: ask a loop for a decision, render it, and report what happened. Works in the browser, Node 18+, Deno, Bun, and edge runtimes, with **zero runtime dependencies**.
 
 ## Install
 
 ```bash
-npm install @optiqio/qbrix@next
+npm install @optiqio/qbrix
 ```
 
 ## Quickstart
@@ -62,8 +60,7 @@ See [`examples/offline.ts`](examples/offline.ts) for a runnable version.
 ## Connect to your qbrix
 
 qbrix is [open source](https://github.com/optiq-io/qbrix). Run it with the
-[self-hosting guide](https://qbrix.io/docs/self-hosting), with next switched on
-(`PROXY_NEXT_ENABLED=true`). Then register in the console and create an API key under
+[self-hosting guide](https://qbrix.io/docs/self-hosting), at 0.3.0 or later. Then register in the console and create an API key under
 **Settings → API keys**.
 
 Point the client at your install with `baseUrl` or `QBRIX_BASE_URL`. It is the
@@ -123,7 +120,7 @@ onConsent(() => qbrix.setStorage("local"));
 
 ## Keys in the browser and on servers
 
-With next switched on, an API key reaches only `select`, `outcome` and `track`, so a page can hold one. Anyone can read a key in a page, though, and send events with it. Keep revenue and other events you can't let a visitor fake on your server, with a key from an environment variable:
+An API key reaches only `select`, `outcome` and `track`, so a page can hold one. Anyone can read a key in a page, though, and send events with it. Keep revenue and other events you can't let a visitor fake on your server, with a key from an environment variable:
 
 ```ts
 // route handler — runs on the server
@@ -276,6 +273,15 @@ QBRIX_LOG=warn node app.js   # or QBRIX_DEBUG=1 for full debug output
 
 The transport logs each request attempt and success at `debug`, retries at `warn`, and failures (give-up, timeout, connection) at `error`. Log context is limited to method, path, status, and attempt counts — it **never** includes your API key, headers, or request/response bodies.
 
+## Upgrading from 0.4
+
+0.5 speaks to loops, on a qbrix server at 0.3.0 or later. Pools, experiments and gates are gone from qbrix, and from the SDK with them:
+
+- `QbrixClient` is `Qbrix`.
+- `select(experimentId, context, options)` is `select(loop, context, settings)`: the loop's key or id, a context with a required `unit`, and `settings.offline` in place of `fallback`.
+- `feedback` is gone: report with `track(metric, value)` or `outcome(requestId, value)`.
+- `ErrorCode` lists the codes a 0.3.0 server sends; the pool, experiment and gate codes are gone.
+
 ## Runtime support
 
 Runs unmodified on **Node 18+, Deno, Bun, edge runtimes, and the browser** — built on universal primitives (`fetch`, `AbortController`, `crypto.randomUUID()`) with zero runtime dependencies. Ships dual ESM + CJS with bundled type declarations.
@@ -290,7 +296,7 @@ npm run typecheck  # tsc --noEmit
 npm run lint       # biome
 ```
 
-The wire types are generated from a vendored OpenAPI spec. To refresh it, run a qbrix server with next switched on (`make dev-next` in the qbrix repository), then:
+The wire types are generated from a vendored OpenAPI spec. To refresh it, run a qbrix server (`make dev` in the qbrix repository), then:
 
 ```bash
 QBRIX_BASE_URL=http://localhost:8080 npm run spec:pull && npm run generate

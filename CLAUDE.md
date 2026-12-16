@@ -28,7 +28,7 @@ Services:
 
 This SDK integrates against **proxysvc**, implemented in `../qbrix/svc/proxy/`
 (source in `../qbrix/svc/proxy/src/proxysvc/`). The wire contract is the REST API
-exposed there (`/api/v1/select`, `/api/v1/feedback`, auth via bearer token,
+exposed there (`/api/v1/select`, `/api/v1/outcome`, `/api/v1/track`, auth via API key,
 implicit multi-tenant isolation). When in doubt about request/response shapes,
 status codes, or auth, read the proxysvc source — it is the source of truth for
 the wire format the SDK maps over.
@@ -38,7 +38,7 @@ the wire format the SDK maps over.
 - **HTTP/`fetch` only**, **zero runtime dependencies**. Isomorphic: browser,
   Node 18+, Deno, Bun, edge. Use only universal primitives (`fetch`,
   `AbortController`, `crypto.randomUUID()`); guard any `process` access.
-- **Flat request-path API**: `qbrix.select(loop, context, settings)` / `qbrix.outcome(requestId, value)` / `qbrix.track(metric, value, options)` / `qbrix.decisions(metric?)`. On the `next` branch these speak to the qbrix next routes (`/api/v1/select`, `/api/v1/outcome`, `/api/v1/track`), which exist only with the server's `PROXY_NEXT_ENABLED=true`.
+- **Flat request-path API**: `qbrix.select(loop, context, settings)` / `qbrix.outcome(requestId, value)` / `qbrix.track(metric, value, options)` / `qbrix.decisions(metric?)`. These speak to `/api/v1/select`, `/api/v1/outcome` and `/api/v1/track`, on a qbrix server at 0.3.0 or later.
 - **camelCase public types**, mapped over the snake_case wire shape.
 - Management/CRUD is a separate `qbrix/admin` entry point (1.1) — never on the
   hot path.
@@ -97,7 +97,7 @@ SDK / TS / JS best practices:
 - Errors are part of the API: throw the typed `QbrixError` hierarchy, never bare
   strings or generic `Error`. Don't swallow errors.
 - No dead code, no speculative abstraction, no re-exporting internals. Keep the
-  hot path (`select` / `feedback`) lean.
+  hot path (`select` / `outcome` / `track`) lean.
 - Test behavior, not implementation; cover error paths and edge cases.
 
 Comments & docstrings — keep code efficient and self-explanatory:

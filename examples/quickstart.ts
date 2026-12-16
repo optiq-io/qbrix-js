@@ -1,6 +1,6 @@
 // Ask a loop for a decision, render it, and report what happened.
 //
-// Needs a qbrix server with next switched on (PROXY_NEXT_ENABLED=true) and a loop
+// Needs a qbrix server at 0.3.0 or later and a loop
 // whose key is QBRIX_LOOP. A draft loop answers its fallback with no requestId, so
 // outcome() sends nothing until the loop is launched.
 //
