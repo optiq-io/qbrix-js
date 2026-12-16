@@ -1,0 +1,12 @@
+{
+  "mode": "exit",
+  "tag": "next",
+  "initialVersions": {
+    "@optiqio/qbrix": "0.4.0"
+  },
+  "changesets": [
+    "next-loops-request-path",
+    "next-track-decisions",
+    "trusted-publishing"
+  ]
+}

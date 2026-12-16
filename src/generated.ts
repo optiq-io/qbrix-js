@@ -4,59 +4,7 @@
  */
 
 export interface paths {
-    "/api/v1/experiments": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Experiments
-         * @description list experiments with pagination and optional search/filter.
-         */
-        get: operations["list_experiments_api_v1_experiments_get"];
-        put?: never;
-        /**
-         * Create Experiment
-         * @description create a new experiment.
-         */
-        post: operations["create_experiment_api_v1_experiments_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/experiments/{experiment_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get Experiment
-         * @description get experiment by id.
-         */
-        get: operations["get_experiment_api_v1_experiments__experiment_id__get"];
-        put?: never;
-        post?: never;
-        /**
-         * Delete Experiment
-         * @description delete experiment by id.
-         */
-        delete: operations["delete_experiment_api_v1_experiments__experiment_id__delete"];
-        options?: never;
-        head?: never;
-        /**
-         * Update Experiment
-         * @description update experiment by id.
-         */
-        patch: operations["update_experiment_api_v1_experiments__experiment_id__patch"];
-        trace?: never;
-    };
-    "/api/v1/experiments/{experiment_id}/reset": {
+    "/api/v1/select": {
         parameters: {
             query?: never;
             header?: never;
@@ -66,151 +14,17 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Reset Experiment
-         * @description reset an experiment's learned params back to its configured policy_params.
+         * Select
+         * @description the loop's option for this request, and why.
          */
-        post: operations["reset_experiment_api_v1_experiments__experiment_id__reset_post"];
+        post: operations["select_api_v1_select_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/pools": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Pools
-         * @description list all pools with pagination.
-         */
-        get: operations["list_pools_api_v1_pools_get"];
-        put?: never;
-        /**
-         * Create Pool
-         * @description create a new pool with arms.
-         */
-        post: operations["create_pool_api_v1_pools_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/pools/{pool_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get Pool
-         * @description get pool by id.
-         */
-        get: operations["get_pool_api_v1_pools__pool_id__get"];
-        put?: never;
-        post?: never;
-        /**
-         * Delete Pool
-         * @description delete pool by id.
-         */
-        delete: operations["delete_pool_api_v1_pools__pool_id__delete"];
-        options?: never;
-        head?: never;
-        /**
-         * Update Pool
-         * @description update pool by id.
-         */
-        patch: operations["update_pool_api_v1_pools__pool_id__patch"];
-        trace?: never;
-    };
-    "/api/v1/pools/{pool_id}/experiments": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Pool Experiments
-         * @description list experiments linked to a pool.
-         */
-        get: operations["list_pool_experiments_api_v1_pools__pool_id__experiments_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/policies": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Policies
-         * @description list all available bandit policies with their configurable parameters.
-         *
-         *     optionally filter by reward type to show only policies compatible with
-         *     the reward signal your experiment produces.
-         */
-        get: operations["list_policies_api_v1_policies_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/gates/{experiment_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get Gate Config
-         * @description get feature gate config for an experiment.
-         */
-        get: operations["get_gate_config_api_v1_gates__experiment_id__get"];
-        /**
-         * Update Gate Config
-         * @description update feature gate config for an experiment.
-         */
-        put: operations["update_gate_config_api_v1_gates__experiment_id__put"];
-        /**
-         * Create Gate Config
-         * @description create feature gate config for an experiment.
-         */
-        post: operations["create_gate_config_api_v1_gates__experiment_id__post"];
-        /**
-         * Delete Gate Config
-         * @description delete feature gate config for an experiment.
-         */
-        delete: operations["delete_gate_config_api_v1_gates__experiment_id__delete"];
-        options?: never;
-        head?: never;
-        /**
-         * Patch Gate Config
-         * @description partially update feature gate config for an experiment.
-         *
-         *     a field absent from the body is left as stored — unlike PUT, which replaces
-         *     the whole config.
-         */
-        patch: operations["patch_gate_config_api_v1_gates__experiment_id__patch"];
-        trace?: never;
-    };
-    "/api/v1/gates/{experiment_id}/evaluate": {
+    "/api/v1/outcome": {
         parameters: {
             query?: never;
             header?: never;
@@ -220,21 +34,17 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Evaluate Gate Config
-         * @description dry-run the gate against a sample context.
-         *
-         *     read-only: nothing is persisted and no selection is recorded. runs the same
-         *     `FeatureGate.decide` the select path uses, so the preview cannot drift from
-         *     live behaviour.
+         * Outcome
+         * @description an outcome for one decision, recorded for its loop's metric.
          */
-        post: operations["evaluate_gate_config_api_v1_gates__experiment_id__evaluate_post"];
+        post: operations["outcome_api_v1_outcome_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/agent/select": {
+    "/api/v1/track": {
         parameters: {
             query?: never;
             header?: never;
@@ -243,25 +53,11 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Agent Select */
-        post: operations["agent_select_api_v1_agent_select_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/agent/feedback": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Agent Feedback */
-        post: operations["agent_feedback_api_v1_agent_feedback_post"];
+        /**
+         * Track
+         * @description an event for a metric, or a batch of up to 500, each answered in order.
+         */
+        post: operations["track_api_v1_track_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -272,55 +68,29 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /** ExperimentCreateRequest */
-        ExperimentCreateRequest: {
-            /** Name */
-            name: string;
-            /** Pool Id */
-            pool_id: string;
-            /**
-             * Policy
-             * @default
-             */
-            policy: string;
-            /**
-             * Policy Params
-             * @default {}
-             */
-            policy_params: {
-                [key: string]: unknown;
-            };
-            /**
-             * Enabled
-             * @default true
-             */
-            enabled: boolean;
-            feature_gate?: components["schemas"]["GateConfigRequest"] | null;
+        /** SelectRequest */
+        SelectRequest: {
+            /** Loop */
+            loop: string;
+            context?: components["schemas"]["SelectContext"];
         };
-        /** ExperimentResponse */
-        ExperimentResponse: {
-            /** Id */
-            id: string;
-            /** Name */
-            name: string;
-            /** Pool Id */
-            pool_id: string;
-            /** Policy */
-            policy: string;
-            /** Policy Params */
-            policy_params: {
-                [key: string]: unknown;
-            };
-            /** Enabled */
-            enabled: boolean;
-            /** Created At */
-            created_at?: string | null;
-            /** Updated At */
-            updated_at?: string | null;
-            pool?: components["schemas"]["PoolResponse"] | null;
-            feature_gate?: components["schemas"]["GateConfigResponse"] | null;
-            /** Meta Experiment Id */
-            meta_experiment_id?: string | null;
+        /** SelectResponse */
+        SelectResponse: {
+            option: components["schemas"]["SelectedOption"];
+            /** Request Id */
+            request_id?: string | null;
+            /** Reason */
+            reason: string;
+            /**
+             * Metric
+             * @description With a request_id: the metric the decision is for, the name track sends.
+             */
+            metric?: string | null;
+            /**
+             * Window Seconds
+             * @description With a request_id: how long the decision waits for its outcome, from now.
+             */
+            window_seconds?: number | null;
         };
         /**
          * ErrorResponse
@@ -348,287 +118,126 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
-        /** ExperimentListResponse */
-        ExperimentListResponse: {
-            /** Experiments */
-            experiments: components["schemas"]["ExperimentResponse"][];
-            /** Limit */
-            limit: number;
-            /** Offset */
-            offset: number;
-        };
-        /** ExperimentUpdateRequest */
-        ExperimentUpdateRequest: {
-            /** Enabled */
-            enabled?: boolean | null;
-            /** Policy Params */
-            policy_params?: {
-                [key: string]: unknown;
-            } | null;
-        };
-        /** PoolCreateRequest */
-        PoolCreateRequest: {
-            /** Name */
-            name: string;
-            /** Arms */
-            arms: components["schemas"]["ArmRequest"][];
-        };
-        /** PoolResponse */
-        PoolResponse: {
-            /** Id */
-            id: string;
-            /** Name */
-            name: string;
-            /** Created At */
-            created_at?: string | null;
-            /** Updated At */
-            updated_at?: string | null;
+        /** OutcomeRequest */
+        OutcomeRequest: {
             /**
-             * Arms
-             * @default []
+             * Request Id
+             * @description The request_id select answered with.
              */
-            arms: components["schemas"]["ArmResponse"][];
-        };
-        /** PoolListResponse */
-        PoolListResponse: {
-            /** Pools */
-            pools: components["schemas"]["PoolResponse"][];
-            /** Limit */
-            limit: number;
-            /** Offset */
-            offset: number;
-        };
-        /** PoolUpdateRequest */
-        PoolUpdateRequest: {
-            /** Name */
-            name?: string | null;
-        };
-        /** ExperimentLinkedResponse */
-        ExperimentLinkedResponse: {
-            /** Id */
-            id: string;
-            /** Name */
-            name: string;
-            /** Pool Id */
-            pool_id: string;
-            /** Policy */
-            policy: string;
-            /** Policy Params */
-            policy_params: {
-                [key: string]: unknown;
-            };
-            /** Enabled */
-            enabled: boolean;
-            /** Created At */
-            created_at?: string | null;
-            /** Updated At */
-            updated_at?: string | null;
-            /** Pool */
-            pool?: {
-                [key: string]: unknown;
-            } | null;
-            /** Feature Gate */
-            feature_gate?: {
-                [key: string]: unknown;
-            } | null;
-        };
-        /**
-         * RewardType
-         * @description reward type classification for bandit policies.
-         * @enum {string}
-         */
-        RewardType: "binary" | "bounded" | "continuous";
-        /** PoliciesListResponse */
-        PoliciesListResponse: {
-            /** Policies */
-            policies: components["schemas"]["PolicyResponse"][];
-        };
-        /** GateConfigRequest */
-        GateConfigRequest: {
-            /**
-             * Enabled
-             * @default true
-             */
-            enabled: boolean;
-            /**
-             * Rollout Percentage
-             * @default 100
-             */
-            rollout_percentage: number;
-            /** Default Arm Id */
-            default_arm_id?: string | null;
-            /** Schedule Start */
-            schedule_start?: string | null;
-            /** Schedule End */
-            schedule_end?: string | null;
-            /** Active Hours Start */
-            active_hours_start?: string | null;
-            /** Active Hours End */
-            active_hours_end?: string | null;
-            /**
-             * Timezone
-             * @default UTC
-             */
-            timezone: string;
-            /**
-             * Rules
-             * @default []
-             */
-            rules: components["schemas"]["RuleRequest"][];
-        };
-        /** GateConfigResponse */
-        GateConfigResponse: {
-            /** Experiment Id */
-            experiment_id: string;
-            /**
-             * Enabled
-             * @default true
-             */
-            enabled: boolean;
-            /**
-             * Rollout Percentage
-             * @default 100
-             */
-            rollout_percentage: number;
-            /** Default Arm Id */
-            default_arm_id?: string | null;
-            /** Default Arm Name */
-            default_arm_name?: string | null;
-            /** Schedule Start */
-            schedule_start?: string | null;
-            /** Schedule End */
-            schedule_end?: string | null;
-            /** Active Hours Start */
-            active_hours_start?: string | null;
-            /** Active Hours End */
-            active_hours_end?: string | null;
-            /**
-             * Timezone
-             * @default UTC
-             */
-            timezone: string;
-            /**
-             * Rules
-             * @default []
-             */
-            rules: components["schemas"]["GateRuleResponse"][];
-            /** Updated At */
-            updated_at?: string | null;
-            /**
-             * Version
-             * @default 1
-             */
-            version: number;
-        };
-        /**
-         * GateConfigPatchRequest
-         * @description a partial gate update.
-         *
-         *     a field absent from the request body is left as stored; an explicit null
-         *     clears it. `rules` is replace-in-whole — omit to keep the stored rules, send
-         *     `[]` to remove them.
-         */
-        GateConfigPatchRequest: {
-            /** Enabled */
-            enabled?: boolean | null;
-            /** Rollout Percentage */
-            rollout_percentage?: number | null;
-            /** Default Arm Id */
-            default_arm_id?: string | null;
-            /** Schedule Start */
-            schedule_start?: string | null;
-            /** Schedule End */
-            schedule_end?: string | null;
-            /** Active Hours Start */
-            active_hours_start?: string | null;
-            /** Active Hours End */
-            active_hours_end?: string | null;
-            /** Timezone */
-            timezone?: string | null;
-            /** Rules */
-            rules?: components["schemas"]["RuleRequest"][] | null;
-        };
-        /**
-         * GateEvaluateRequest
-         * @description a sample context to run the gate against, without touching live traffic.
-         */
-        GateEvaluateRequest: {
-            /**
-             * Context Id
-             * @description identifier the rollout hashes on; blank is evaluated as-is
-             * @default
-             */
-            context_id: string;
-            /**
-             * Context Metadata
-             * @description attributes the targeting rules read
-             */
-            context_metadata?: {
-                [key: string]: unknown;
-            };
-        };
-        /**
-         * GateEvaluateResponse
-         * @description the gate's decision for a sample context, and why.
-         *
-         *     `eligible` is true when the bandit would select — i.e. the gate declined to
-         *     force an arm. it is deliberately not a synonym for "passed the rules": a
-         *     context outside the rollout is ineligible even with every rule matching.
-         */
-        GateEvaluateResponse: {
-            /** Eligible */
-            eligible: boolean;
-            /** Reason */
-            reason: string;
-            /** Arm Id */
-            arm_id?: string | null;
-            /** Arm Name */
-            arm_name?: string | null;
-            /** Enabled */
-            enabled: boolean;
-            /** In Schedule */
-            in_schedule: boolean;
-            /** In Rollout */
-            in_rollout: boolean;
-            /** Rollout Percentage */
-            rollout_percentage: number;
-            /**
-             * Rules
-             * @default []
-             */
-            rules: components["schemas"]["GateRuleEvaluation"][];
-        };
-        /** AgentSelectRequest */
-        AgentSelectRequest: {
-            /** Experiment Id */
-            experiment_id: string;
-            context: components["schemas"]["ContextModel"];
-        };
-        /** AgentSelectResponse */
-        AgentSelectResponse: {
-            arm: components["schemas"]["ArmModel"];
-            /** Request Id */
-            request_id?: string | null;
-            /** Is Default */
-            is_default: boolean;
-        };
-        /** AgentFeedbackRequest */
-        AgentFeedbackRequest: {
-            /** Request Id */
             request_id: string;
-            /** Reward */
-            reward: number;
+            /**
+             * Value
+             * @description The outcome, valid for the loop's metric type.
+             */
+            value: unknown;
+            /**
+             * Id
+             * @description Makes the outcome idempotent: a repeat with the same id counts once. A fresh id when absent.
+             */
+            id?: unknown;
+            /**
+             * At
+             * @description When it happened, ISO 8601 (UTC without an offset). Arrival time when absent.
+             */
+            at?: string | null;
         };
-        /** AgentFeedbackResponse */
-        AgentFeedbackResponse: {
-            /** Accepted */
-            accepted: boolean;
+        /** OutcomeResponse */
+        OutcomeResponse: {
+            /** Id */
+            id: string;
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+        };
+        /** TrackBatchRequest */
+        TrackBatchRequest: {
+            /** Events */
+            events: components["schemas"]["TrackRequest"][];
+        };
+        /** TrackRequest */
+        TrackRequest: {
+            /**
+             * Metric
+             * @description The metric's name, as code sends it.
+             */
+            metric: string;
+            /**
+             * Value
+             * @description The outcome, valid for the metric's type.
+             */
+            value: unknown;
+            /**
+             * Decisions
+             * @description The decisions token decisions() returns. The event credits exactly the decisions in it whose loop improves the metric.
+             */
+            decisions?: unknown;
+            /**
+             * Unit
+             * @description Who or what the event happened to, the unit sent with select. Matched to its open decisions when the event carries none.
+             */
+            unit?: string | null;
+            /**
+             * Id
+             * @description Makes the event idempotent: a repeat with the same id counts once. A fresh id when absent.
+             */
+            id?: unknown;
+            /**
+             * At
+             * @description When it happened, ISO 8601 (UTC without an offset). Arrival time when absent.
+             */
+            at?: string | null;
+        };
+        /** TrackResponse */
+        TrackResponse: {
+            /** Id */
+            id: string;
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /**
+             * Credited
+             * @description How many decisions the event credits; null when it waits to be matched by its unit.
+             */
+            credited: number | null;
+        };
+        /** TrackBatchResponse */
+        TrackBatchResponse: {
+            /** Results */
+            results: components["schemas"]["TrackResult"][];
+        };
+        /** SelectContext */
+        SelectContext: {
+            /**
+             * Unit
+             * @description Who or what sees the decision: a user, a session, an account. Stable for as long as its outcome can arrive.
+             */
+            unit?: unknown;
+            /**
+             * Properties
+             * @description What the app knows about the request, e.g. {"device": "mobile"}. Recorded with the decision.
+             */
+            properties?: unknown;
+        };
+        /** SelectedOption */
+        SelectedOption: {
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /** Config */
+            config: {
+                [key: string]: unknown;
+            };
         };
         /**
          * ErrorCode
          * @enum {string}
          */
-        ErrorCode: "INTERNAL_ERROR" | "BAD_REQUEST" | "UNKNOWN_PRICE_ID" | "FEEDBACK_FAILED" | "INVALID_CONTEXT_VECTOR" | "INVALID_CONTEXT_PROPERTIES" | "INVALID_POLICY_PARAMS" | "UNAUTHORIZED" | "INVALID_TOKEN" | "INVALID_API_KEY" | "FORBIDDEN" | "INSUFFICIENT_SCOPES" | "PLAN_TIER_REQUIRED" | "EMAIL_NOT_VERIFIED" | "LEARNER_EXPERIMENT_DELETE_FORBIDDEN" | "NOT_FOUND" | "POOL_NOT_FOUND" | "EXPERIMENT_NOT_FOUND" | "USER_NOT_FOUND" | "GATE_NOT_FOUND" | "CONFLICT" | "USER_ALREADY_EXISTS" | "API_KEY_LIMIT_REACHED" | "EXPERIMENT_LIMIT_REACHED" | "GATE_ALREADY_EXISTS" | "POOL_HAS_EXPERIMENTS" | "CONTEXT_SCHEMA_IMMUTABLE" | "EXPERIMENT_RUNNING" | "RATE_LIMITED" | "USAGE_LIMIT_EXCEEDED" | "POOL_CREATION_FAILED" | "EXPERIMENT_CREATION_FAILED" | "SELECTION_FAILED" | "SERVICE_UNAVAILABLE";
+        ErrorCode: "INTERNAL_ERROR" | "BAD_REQUEST" | "OWN_MEMBERSHIP_UNCHANGEABLE" | "EMAIL_CHANGE_UNAVAILABLE" | "INCORRECT_PASSWORD" | "UNKNOWN_PRICE_ID" | "INVALID_METRIC" | "INVALID_LOOP" | "INVALID_CONTEXT" | "INVALID_OUTCOME" | "INVALID_REQUEST_ID" | "INVALID_DECISIONS" | "INVALID_CURSOR" | "INVALID_SUMMARY_RANGE" | "UNAUTHORIZED" | "INVALID_TOKEN" | "INVALID_API_KEY" | "GITHUB_SIGNATURE_INVALID" | "FORBIDDEN" | "INSUFFICIENT_SCOPES" | "PLAN_TIER_REQUIRED" | "EMAIL_NOT_VERIFIED" | "SIGNUP_CLOSED" | "CHANGE_ANSWER_FORBIDDEN" | "CONNECTION_LEVELS_FORBIDDEN" | "NOT_FOUND" | "USER_NOT_FOUND" | "METRIC_NOT_FOUND" | "LOOP_NOT_FOUND" | "CYCLE_NOT_FOUND" | "CHANGE_NOT_FOUND" | "CONNECTION_NOT_FOUND" | "PIN_TARGET_NOT_FOUND" | "OAUTH_REQUEST_NOT_FOUND" | "WEBHOOK_NOT_FOUND" | "KEY_NOT_FOUND" | "AGENT_NOT_FOUND" | "GITHUB_NOT_CONNECTED" | "CONFLICT" | "USER_ALREADY_EXISTS" | "LAST_ADMIN" | "RESET_LINK_UNAVAILABLE" | "MEMBER_DEACTIVATED" | "ALREADY_MEMBER" | "INVITE_PENDING" | "SEAT_LIMIT_REACHED" | "API_KEY_LIMIT_REACHED" | "METRIC_NAME_TAKEN" | "METRIC_IN_USE" | "LOOP_KEY_TAKEN" | "LOOP_NOT_DRAFT" | "LOOP_NOT_PAUSED" | "LOOP_NOT_LIVE" | "LOOP_NOT_COMMITTED" | "LOOP_NOT_PAUSABLE" | "LOOP_NOT_RETIRABLE" | "LOOP_NOT_CYCLABLE" | "LOOP_RETIRED" | "CHANGE_NOT_UNDOABLE" | "CHANGE_ANSWERED" | "CHANGE_NO_LONGER_APPLIES" | "AGENT_NAME_TAKEN" | "GITHUB_ALREADY_CONNECTED" | "UNPROCESSABLE_ENTITY" | "INVALID_IDENTITY" | "INVALID_WEBHOOK_URL" | "INVALID_KEY_LABEL" | "INVALID_AGENT_NAME" | "INVALID_AGENT_OWNER" | "RATE_LIMITED" | "INVITE_LIMIT_EXCEEDED" | "USAGE_LIMIT_EXCEEDED" | "SELECTION_FAILED" | "SERVICE_UNAVAILABLE" | "GITHUB_UNAVAILABLE";
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -637,150 +246,30 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
         };
-        /** ArmRequest */
-        ArmRequest: {
-            /** Name */
-            name: string;
-            /**
-             * Metadata
-             * @default {}
-             */
-            metadata: {
-                [key: string]: unknown;
-            };
-        };
-        /** ArmResponse */
-        ArmResponse: {
+        /**
+         * TrackResult
+         * @description one event's result in a batch: what was recorded, or why it wasn't.
+         */
+        TrackResult: {
             /** Id */
-            id: string;
-            /** Name */
-            name: string;
-            /** Index */
-            index: number;
-            /**
-             * Is Active
-             * @default true
-             */
-            is_active: boolean;
-            /**
-             * Metadata
-             * @default {}
-             */
-            metadata: {
-                [key: string]: unknown;
-            };
+            id?: string | null;
+            /** At */
+            at?: string | null;
+            /** Credited */
+            credited?: number | null;
+            error?: components["schemas"]["TrackError"] | null;
         };
-        /** PolicyResponse */
-        PolicyResponse: {
-            /** Name */
-            name: string;
-            /** Category */
-            category: string;
-            /** Reward Types */
-            reward_types: string[];
-            /** Description */
-            description: string;
-            /** User Params */
-            user_params: components["schemas"]["PolicyParamResponse"][];
-        };
-        /** RuleRequest */
-        RuleRequest: {
-            /** Key */
-            key: string;
-            /**
-             * Operator
-             * @enum {string}
-             */
-            operator: "equals" | "==" | "eq" | "not_equals" | "!=" | "ne" | "greater_than" | ">" | "gt" | "less_than" | "<" | "lt" | "greater_or_equal" | ">=" | "gte" | "less_or_equal" | "<=" | "lte" | "contains" | "not_contains" | "in" | "not_in";
-            /** Value */
-            value: unknown;
-            /** Arm Id */
-            arm_id?: string | null;
-            /** Arm Name */
-            arm_name?: string | null;
-        };
-        /** GateRuleResponse */
-        GateRuleResponse: {
-            /** Key */
-            key: string;
-            /** Operator */
-            operator: string;
-            /** Value */
-            value: unknown;
-            /** Arm Id */
-            arm_id?: string | null;
-            /** Arm Name */
-            arm_name?: string | null;
-        };
-        /** GateRuleEvaluation */
-        GateRuleEvaluation: {
-            /** Key */
-            key: string;
-            /** Operator */
-            operator: string;
-            /** Value */
-            value: unknown;
-            /** Matched */
-            matched: boolean;
-            /**
-             * Decisive
-             * @default false
-             */
-            decisive: boolean;
-        };
-        /** ContextModel */
-        ContextModel: {
-            /**
-             * Id
-             * @description Stable identifier for the request source, e.g. a user or session id. Drives deterministic feature-gate rollout.
-             */
-            id: string;
-            /**
-             * Properties
-             * @description Named request properties, e.g. {"device": "mobile", "price": 20}. Encoded server-side against the experiment's declared context schema. This is the way to give a contextual strategy features.
-             */
-            properties?: {
-                [key: string]: unknown;
-            } | null;
-            /**
-             * Metadata
-             * @description Free-form key-value pairs for feature-gate targeting. Never read by the strategy itself.
-             */
-            metadata?: {
-                [key: string]: unknown;
-            } | null;
-            /**
-             * Vector
-             * @description Pre-encoded feature vector. Escape hatch for callers who already hold their own embeddings; its width must equal the experiment's dim. Prefer `properties` and let qbrix own the encoding.
-             */
-            vector?: (number)[] | null;
-        };
-        /** ArmModel */
-        ArmModel: {
-            /** Id */
-            id: string;
-            /** Name */
-            name: string;
-            /** Index */
-            index: number;
-        };
-        /** PolicyParamResponse */
-        PolicyParamResponse: {
-            /** Name */
-            name: string;
-            /** Type */
-            type: string;
-            /** Required */
-            required: boolean;
-            /** Default */
-            default: unknown | null;
-            /** Description */
-            description: string;
-            /** Constraints */
-            constraints: {
-                [key: string]: number;
-            };
+        /** TrackError */
+        TrackError: {
+            /** Code */
+            code: string;
+            /** Detail */
+            detail: string;
         };
     };
     responses: never;
@@ -791,113 +280,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    list_experiments_api_v1_experiments_get: {
-        parameters: {
-            query?: {
-                limit?: number;
-                offset?: number;
-                search?: string | null;
-                enabled?: boolean | null;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ExperimentListResponse"];
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    create_experiment_api_v1_experiments_post: {
+    select_api_v1_select_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -906,320 +289,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ExperimentCreateRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ExperimentResponse"];
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_experiment_api_v1_experiments__experiment_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                experiment_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ExperimentResponse"];
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    delete_experiment_api_v1_experiments__experiment_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                experiment_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    update_experiment_api_v1_experiments__experiment_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                experiment_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ExperimentUpdateRequest"];
+                "application/json": components["schemas"]["SelectRequest"];
             };
         };
         responses: {
@@ -1229,7 +299,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ExperimentResponse"];
+                    "application/json": components["schemas"]["SelectResponse"];
                 };
             };
             /** @description bad request */
@@ -1315,214 +385,7 @@ export interface operations {
             };
         };
     };
-    reset_experiment_api_v1_experiments__experiment_id__reset_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                experiment_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ExperimentResponse"];
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    list_pools_api_v1_pools_get: {
-        parameters: {
-            query?: {
-                limit?: number;
-                offset?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PoolListResponse"];
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    create_pool_api_v1_pools_post: {
+    outcome_api_v1_outcome_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -1531,17 +394,17 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["PoolCreateRequest"];
+                "application/json": components["schemas"]["OutcomeRequest"];
             };
         };
         responses: {
             /** @description Successful Response */
-            201: {
+            202: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PoolResponse"];
+                    "application/json": components["schemas"]["OutcomeResponse"];
                 };
             };
             /** @description bad request */
@@ -1627,1161 +490,7 @@ export interface operations {
             };
         };
     };
-    get_pool_api_v1_pools__pool_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                pool_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PoolResponse"];
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    delete_pool_api_v1_pools__pool_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                pool_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    update_pool_api_v1_pools__pool_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                pool_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PoolUpdateRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PoolResponse"];
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    list_pool_experiments_api_v1_pools__pool_id__experiments_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                pool_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ExperimentLinkedResponse"][];
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    list_policies_api_v1_policies_get: {
-        parameters: {
-            query?: {
-                /** @description filter policies by supported reward type (binary | bounded | continuous) */
-                reward_type?: components["schemas"]["RewardType"] | null;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PoliciesListResponse"];
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_gate_config_api_v1_gates__experiment_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                experiment_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GateConfigResponse"];
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    update_gate_config_api_v1_gates__experiment_id__put: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                experiment_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["GateConfigRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GateConfigResponse"];
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    create_gate_config_api_v1_gates__experiment_id__post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                experiment_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["GateConfigRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GateConfigResponse"];
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    delete_gate_config_api_v1_gates__experiment_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                experiment_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    patch_gate_config_api_v1_gates__experiment_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                experiment_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["GateConfigPatchRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GateConfigResponse"];
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    evaluate_gate_config_api_v1_gates__experiment_id__evaluate_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                experiment_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["GateEvaluateRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GateEvaluateResponse"];
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    agent_select_api_v1_agent_select_post: {
+    track_api_v1_track_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -2790,122 +499,17 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["AgentSelectRequest"];
+                "application/json": components["schemas"]["TrackBatchRequest"] | components["schemas"]["TrackRequest"];
             };
         };
         responses: {
             /** @description Successful Response */
-            200: {
+            202: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AgentSelectResponse"];
-                };
-            };
-            /** @description bad request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description rate limit exceeded */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description internal server error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    agent_feedback_api_v1_agent_feedback_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AgentFeedbackRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AgentFeedbackResponse"];
+                    "application/json": components["schemas"]["TrackResponse"] | components["schemas"]["TrackBatchResponse"];
                 };
             };
             /** @description bad request */

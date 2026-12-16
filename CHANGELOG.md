@@ -1,5 +1,38 @@
 # @optiqio/qbrix
 
+## 0.5.0-next.2
+
+### Minor Changes
+
+- 2a48909: **For qbrix next.** `track`, and the decisions a browser remembers. Needs a server whose `select` answers carry `metric` and `window_seconds`.
+
+  - `track(metric, value, { decisions?, unit?, id?, at? })` sends an event for a metric and resolves to `{ id, at, credited }`. Events are sent together, up to 500 per request, and each rejects with its own error.
+  - In a browser, the client remembers the decisions it served, the latest per loop, until each one's window closes. `track` carries the ones made for its metric, on any page and after a reload. When the page is hidden or left, queued events are sent at once with `keepalive`.
+  - `decisions(metric?)` returns the decisions token, for code to carry to `track` on a server.
+  - `storage: "local" | "memory" | "none"` says where decisions are kept: `localStorage` by default in a browser, `"memory"` until a visitor consents, and nothing outside a browser. `setStorage()` switches at runtime.
+  - `flushInterval` (1 s in a browser, 0 elsewhere) and `flush()`.
+  - `ErrorCode` gains the codes the server added since the last pre-release, `INVALID_DECISIONS` among them.
+
+## 0.5.0-next.1
+
+### Patch Changes
+
+- af50c20: Published from GitHub Actions with npm trusted publishing (OIDC) instead of a long-lived npm token. The package and its provenance are unchanged.
+
+## 0.5.0-next.0
+
+### Minor Changes
+
+- 3111036: **For qbrix next.** Built against qbrix next · phase 1 (Skeleton), server [`optiq-io/qbrix@372219e`](https://github.com/optiq-io/qbrix/commit/372219e). It speaks only to a server with next switched on (`PROXY_NEXT_ENABLED=true`), and it can break between phases. `npm install @optiqio/qbrix` keeps installing the stable 0.4.x.
+
+  The client is `Qbrix`, with the request path for loops:
+
+  - `select(loop, context, settings?)` takes the loop's key or id and a context with a required `unit` and optional `properties`. It returns a `Decision`: the `option` (key, name, config), a `requestId` when the decision can learn, and the `reason` (`live`, `draft`, `paused`, …).
+  - When qbrix can't be reached (timeout, connection error, 429, 5xx), `select` never throws. It answers `settings.offline` with `requestId: null` and reason `offline`, or `option: null` when no `offline` was given. Caller errors (400, 401, 403, 404) still throw.
+  - `outcome(requestId, value, { id?, at? })` reports what happened after one decision and resolves to `{ id, at }`. A null `requestId` sends nothing. The SDK mints `id` once per call, so its retries count once.
+
+  `QbrixClient`, `select(experimentId, …)` and `feedback` are gone from this line.
+
 ## 0.4.0
 
 ### Minor Changes
