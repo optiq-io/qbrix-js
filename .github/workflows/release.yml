@@ -7,14 +7,35 @@ on:
 # never let two release runs race on the same ref
 concurrency: release-${{ github.ref }}
 
-permissions:
-  contents: write # version pr commits, git tags, github release
-  pull-requests: write # open/update the "version packages" pr
-  id-token: write # oidc identity for npm trusted publishing and provenance
+permissions: {}
 
 jobs:
-  release:
+  # the checks run apart from the publishing identity: test and lint code
+  # executes here, and it must never see the oidc token or a write token.
+  verify:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      # gate the publish on the same checks ci enforces on prs
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+
+  release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # version pr commits, git tags, github release
+      pull-requests: write # open/update the "version packages" pr
+      id-token: write # oidc identity for npm trusted publishing and provenance
     steps:
       - uses: actions/checkout@v4
       # trusted publishing needs npm >= 11.5.1, which node 24 bundles.
@@ -23,11 +44,8 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-      - run: npm ci
-      # gate the publish on the same checks ci enforces on prs
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run test
+      # no install scripts beside the oidc token; the build needs none
+      - run: npm ci --ignore-scripts
       # with pending changesets this opens/updates the "version packages" pr;
       # once that pr merges (changesets consumed) it runs `release` to publish.
       # npm authenticates with the workflow's oidc identity, matched against the
