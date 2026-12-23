@@ -124,7 +124,7 @@ onConsent(() => qbrix.setStorage("local"));
 
 ## Keys in the browser and on servers
 
-An API key reaches only `select`, `outcome` and `track`, so a page can hold one. Anyone can read a key in a page, though, and send events with it. Keep revenue and other events you can't let a visitor fake on your server, with a key from an environment variable:
+An API key reaches only `select`, `outcome` and `track`, so a page can hold one. Anyone can read a key in a page, though, and send events with it. Give the browser a key of its own, used nowhere else, so you can revoke it without stopping your server. Keep revenue and other events you can't let a visitor fake on your server, with the server's key from an environment variable:
 
 ```ts
 // route handler — runs on the server
