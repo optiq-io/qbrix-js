@@ -94,7 +94,7 @@ await qbrix.select("headline", { unit: visitorId });
 qbrix.track("add_to_cart", 1);
 ```
 
-Events wait up to a second and go out together. When the page is hidden or left, the queue is sent at once with `keepalive`, so an event sent just before navigating away still arrives.
+Events wait up to a second and go out together. When the page is hidden or left, the SDK sends the queue at once with `keepalive`, so an event sent just before navigating away still arrives.
 
 **To credit an order or a payment**, carry the decisions to your server and send `track` from there:
 
@@ -237,7 +237,7 @@ The decisions token: the remembered decisions, only those made for `metric` when
 
 ### `setStorage(storage)` and `flush()`
 
-`setStorage` switches where decisions are remembered. `flush()` sends every queued event now and settles when qbrix has answered.
+`setStorage` switches where the client remembers decisions. `flush()` sends every queued event now and settles when qbrix has answered.
 
 ### Errors
 
@@ -300,7 +300,7 @@ npm run typecheck  # tsc --noEmit
 npm run lint       # biome
 ```
 
-The wire types are generated from a vendored OpenAPI spec. To refresh it, run a qbrix server (`make dev` in the qbrix repository), then:
+We generate the wire types from a vendored OpenAPI spec. To refresh it, run a qbrix server (`make dev` in the qbrix repository), then:
 
 ```bash
 QBRIX_BASE_URL=http://localhost:8080 npm run spec:pull && npm run generate
